@@ -342,3 +342,112 @@ nav a {
   font-size: 0.9rem;
   color: var(--muted);
 }
+
+/* Contact page */
+.contact {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.contact__intro {
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+  color: var(--muted);
+}
+
+.section a.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  text-align: left;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 400;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 15px 30px rgba(92, 126, 219, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.section a.contact-card:hover,
+.section a.contact-card:focus-visible {
+  color: var(--text);
+  transform: translateY(-3px);
+  border-color: rgba(10, 102, 194, 0.45);
+  box-shadow: 0 20px 40px rgba(92, 126, 219, 0.28);
+}
+
+.contact-card__photo {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(92, 126, 219, 0.2);
+}
+
+.contact-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-card__name {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.contact-card__handle {
+  font-size: 0.9rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.contact-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: #0a66c2;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.contact-card:hover .contact-card__cta {
+  background: #004182;
+}
+
+.contact-card__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .section a.contact-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contact-card__body {
+    align-items: center;
+  }
+}
