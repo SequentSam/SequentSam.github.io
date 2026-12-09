@@ -3,8 +3,53 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{% if title %}{{ title }} · {{ site.name }}{% else %}{{ site.name }}{% endif %}</title>
-  <meta name="description" content="{{ description or site.description }}" />
+  <title>{% if title and title != 'Home' %}{{ title }} · {{ site.name }}{% else %}{{ site.name }}{% endif %}</title>
+  {%- set metaDescription = description or excerpt or site.summary -%}
+  {%- set canonicalUrl = site.url + page.url -%}
+  <meta name="description" content="{{ metaDescription }}" />
+  <link rel="canonical" href="{{ canonicalUrl }}" />
+
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/icons/favicon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+
+  <meta property="og:site_name" content="{{ site.name }}" />
+  <meta property="og:type" content="{% if layout == 'layouts/blog.njk' %}article{% else %}website{% endif %}" />
+  <meta property="og:title" content="{% if title and title != 'Home' %}{{ title }} · {{ site.name }}{% else %}{{ site.name }}{% endif %}" />
+  <meta property="og:description" content="{{ metaDescription }}" />
+  <meta property="og:url" content="{{ canonicalUrl }}" />
+  <meta property="og:image" content="{{ site.url }}{% if image and not (image | lower).endsWith(".svg") %}{{ image }}{% else %}{{ site.image }}{% endif %}" />
+  <meta name="twitter:card" content="summary" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{ site.url }}/#website",
+        "url": "{{ site.url }}/",
+        "name": "{{ site.name }}",
+        "publisher": { "@id": "{{ site.url }}/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "{{ site.url }}/#person",
+        "name": "{{ site.author }}",
+        "url": "{{ site.url }}/",
+        "image": "{{ site.url }}{{ site.image }}",
+        "jobTitle": "{{ site.jobTitle }}",
+        "description": "{{ site.summary }}",
+        "sameAs": ["{{ site.linkedin }}"],
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Boston University" },
+          { "@type": "CollegeOrUniversity", "name": "University of North Carolina Wilmington" }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
@@ -14,7 +59,6 @@
       <nav aria-label="Primary">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/about/">About</a></li>
           <li><a href="/resume/">Resume</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
